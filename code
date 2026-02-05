@@ -1,0 +1,36 @@
+const int motorBeltPin = 3;      
+const int motorLiftPin = 5;      
+const int sensorBeltPin = 7;     
+const int absRelayPin = 9;       
+
+void setup() {
+  pinMode(motorBeltPin, OUTPUT);
+  pinMode(motorLiftPin, OUTPUT);
+  pinMode(sensorBeltPin, INPUT_PULLUP);
+  pinMode(absRelayPin, OUTPUT);
+
+  digitalWrite(motorBeltPin, LOW);
+  digitalWrite(motorLiftPin, LOW);
+  digitalWrite(absRelayPin, LOW);
+}
+
+void loop() {
+  digitalWrite(motorBeltPin, HIGH);
+  
+  
+  while (digitalRead(sensorBeltPin) == HIGH); 
+
+  digitalWrite(motorBeltPin, LOW);
+  delay(500); 
+
+  digitalWrite(motorLiftPin, HIGH);
+  delay(5000); 
+
+  digitalWrite(motorLiftPin, LOW);
+ 
+  digitalWrite(absRelayPin, HIGH);
+  delay(2000); 
+  digitalWrite(absRelayPin, LOW);
+
+  delay(3000);
+}
