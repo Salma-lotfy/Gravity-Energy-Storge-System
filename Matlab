@@ -1,0 +1,55 @@
+% --- Parameters --- 
+m = 200; 
+g = 9.81; 
+fr = 100; 
+Fb = 200; 
+eta = 0.85; 
+dt = 0.1; 
+total_time = 20; 
+R = 20; 
+omega = 0.2; 
+% --- Initialize variables --- 
+time = 0:dt:total_time; 
+N = length(time); 
+theta = zeros(1, N); 
+x = zeros(1, N); 
+y = zeros(1, N); 
+z = zeros(1, N); 
+v = 5; 
+theta_start = omega * total_time;
+
+
+theta(1) = theta_start; 
+% --- Simulation loop --- 
+for i = 2:N 
+F_gravity = m * g * sin(atan(0.1)); 
+F_net = F_gravity - fr - Fb; 
+a = F_net / m; 
+v = v + a * dt; 
+if v < 0 
+v = 0; 
+end 
+dtheta = omega * dt; 
+theta(i) = theta(i-1) - dtheta; 
+x(i) = R * cos(theta(i)); 
+y(i) = R * sin(theta(i)); 
+z(i) = 0.5 * theta(i); 
+end 
+% --- Animation --- 
+figure;
+for i = 1:N 
+plot3(x(1:i), y(1:i), z(1:i), 'b', 'LineWidth', 2); 
+hold on; 
+plot3(x(i), y(i), z(i), 'ro', 'MarkerSize', 10, 'MarkerFaceColor', 'r'); 
+xlim([-R-5 R+5]); 
+ylim([-R-5 R+5]); 
+zlim([min(z)-5 max(z)+5]); 
+xlabel('X (m)'); 
+ylabel('Y (m)'); 
+zlabel('Z (m)'); 
+title(sprintf('Position at t = %.1f sec', time(i))); 
+grid on; 
+view(45, 30); 
+hold off; 
+pause(0.05); 
+end
